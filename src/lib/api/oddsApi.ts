@@ -1,5 +1,6 @@
 import axios from "axios";
 import { ArbOpportunity } from "@/lib/types";
+import { decimalToAmerican } from "@/lib/core/calculator";
 
 // Types matching the raw API response from Odds-API.io
 interface ApiArbResponse {
@@ -113,8 +114,8 @@ export const fetchArbitrageOpportunities = async (): Promise<ArbOpportunity[]> =
 
                     return {
                         name: outcomeName,
-                        price: isNaN(price) ? 0 : price,
-                        priceFormat: 'decimal', // API returns decimal
+                        price: isNaN(price) ? 0 : decimalToAmerican(price),
+                        priceFormat: 'american', // Convert to American for UI
                         sportsbookId: leg.bookmaker, // Docs show 'bookmaker'
                         impliedProbability: price > 0 ? (1 / price) * 100 : 0,
                         link: leg.href // Direct link to bet from API
